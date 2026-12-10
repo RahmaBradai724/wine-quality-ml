@@ -4,7 +4,7 @@ Comparaison de trois algorithmes de classification (**KNN**, **SVM**, **réseau 
 
 Le projet ne s'arrête pas au meilleur score : il cherche **quel modèle choisir selon la situation** (peu de données, mesures bruitées, classe rare, vitesse).
 
-🌐 **Site interactif** : `https://<utilisateur>.github.io/<repo>/` (après activation de GitHub Pages, voir plus bas)
+🌐 **Site interactif** : https://rahmabradai724.github.io/wine-quality-ml/
 
 ## Contenu
 
