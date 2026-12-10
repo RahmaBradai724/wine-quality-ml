@@ -110,6 +110,35 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .afig svg{cursor:default}
 .afig.click svg{cursor:crosshair}
 #aTal .row{grid-template-columns:5em minmax(0,1fr) 2.5em}
+.cta{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;border-radius:999px;background:#fb7185;color:#0c0c10;font-weight:700;text-decoration:none;box-shadow:0 10px 28px -10px rgba(251,113,133,.8)}
+.cta:hover{background:#fda4af}
+.wheelbox{position:relative;width:min(320px,80vw);aspect-ratio:1;margin:12px auto}
+#wheel{width:100%;height:100%;transition:transform 3.2s cubic-bezier(.12,.7,.15,1);filter:drop-shadow(0 14px 24px rgba(0,0,0,.25))}
+.pin{position:absolute;left:50%;top:-8px;transform:translateX(-50%);border-left:15px solid transparent;border-right:15px solid transparent;border-top:28px solid var(--ink);z-index:2}
+.right{background:#16a34a!important;color:#fff!important;border-color:transparent!important}
+.wrong{border-color:var(--knn)!important;animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.quiz{margin-top:22px}
+.mission{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 18px;padding:6px 6px 6px 16px;border-radius:999px;background:color-mix(in srgb,var(--gold) 9%,transparent);border:1px solid color-mix(in srgb,var(--gold) 35%,transparent);font-size:14px;width:fit-content;max-width:100%}
+.mission b{color:var(--gold)}
+.green .mission b{color:#fb7185}
+.mission span{background:var(--gold);color:#fff;border-radius:999px;padding:3px 12px;font-weight:600;font-size:13px;white-space:nowrap}
+.mission.ok span{background:#16a34a}
+.nav a.done::after{content:" ✓";color:#16a34a}
+.hud{position:fixed;right:16px;bottom:16px;z-index:30;display:flex;align-items:center;gap:12px;background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:10px 12px;box-shadow:0 18px 40px -12px rgba(0,0,0,.4);max-width:min(440px,calc(100vw - 32px))}
+.hbody{display:grid;line-height:1.3}
+.hbody small{color:var(--gold);font-weight:700;font-size:13px}
+.hbody b{font-size:15px}
+.hbtn{display:flex;gap:6px}
+.hbtn button{min-height:40px;padding:0 14px;white-space:nowrap}
+.hud.min .hbody,.hud.min #gGo{display:none}
+.toast{position:fixed;left:50%;top:72px;transform:translate(-50%,-16px);opacity:0;z-index:40;background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:999px;font-weight:600;transition:opacity .35s,transform .35s;pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.conf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:35}
+.fin{margin-top:28px;text-align:center;border:2px solid var(--gold)}
+.fin .big{color:var(--gold)}
+footer.band{padding-bottom:120px}
+@media(max-width:600px){.hud{left:8px;right:8px;bottom:8px;max-width:none;gap:8px}.hbody{flex:1}.hbody b{font-size:13px}#gRing{width:46px;height:46px;flex:none}.hbtn button{padding:0 12px}}
 @media(max-width:900px){.three{grid-template-columns:minmax(0,1fr)}.two,.hero,.anim{grid-template-columns:minmax(0,1fr)}.afw{order:-1}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.row{grid-template-columns:5.5em minmax(0,1fr) 3.6em}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -117,7 +146,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 </head>
 <body>
 <nav class="nav" aria-label="Chapitres">
-<a href="#cave">La cave</a><a href="#pieges">Les pièges</a><a href="#anim">Comment ça marche</a><a href="#penser">Trois façons de penser</a><a href="#labo">Le labo</a><a href="#defi">Le défi</a><a href="#verdict">Le verdict</a><a href="#pression">Sous pression</a><a href="#choix">Le choix</a>
+<a href="#jeu">Le jeu</a><a href="#cave">La cave</a><a href="#pieges">Les pièges</a><a href="#anim">Comment ça marche</a><a href="#penser">Trois façons de penser</a><a href="#labo">Le labo</a><a href="#defi">Le défi</a><a href="#verdict">Le verdict</a><a href="#pression">Sous pression</a><a href="#choix">Le choix</a>
 </nav>
 
 <header class="band green">
@@ -130,6 +159,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <div><div class="big" id="hP"></div><div class="small mut">sont bons (note ≥ 7)</div></div>
 <div><div class="big" id="hT"></div><div class="small mut">vins de test, jamais vus</div></div>
 </div>
+<p style="margin-top:30px"><a class="cta" href="#jeu">Commencer le jeu</a></p>
 </div>
 <div>
 <div class="fig glass"><canvas id="glass" role="img" aria-label="Verre rempli de points : un point pour quatre vins, les bons vins en rose"></canvas></div>
@@ -138,6 +168,18 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 </div>
 </header>
 
+<section class="band tint" id="jeu">
+<div class="in two" style="align-items:center">
+<div>
+<h2>Le jeu commence : choisis ton champion</h2>
+<p>Dix missions t'attendent, une par chapitre. Chaque mission réussie rapporte 100 XP et remplit la roue de progression en bas de l'écran. Pour commencer, parie sur le modèle qui gagnera à la fin : tourne la roue ou choisis toi-même.</p>
+<div class="ctrl" id="pick"><button class="main" id="spin" type="button">Tourner la roue</button><button type="button" data-c="KNN">KNN</button><button type="button" data-c="SVM">SVM</button><button type="button" data-c="MLP">MLP</button></div>
+<p id="champ" style="margin-top:18px;font-size:18px"></p>
+</div>
+<div class="wheelbox"><div class="pin"></div><svg id="wheel" viewBox="0 0 200 200" role="img" aria-label="Roue des trois modèles"></svg></div>
+</div>
+</section>
+
 <section class="band" id="cave">
 <div class="in two">
 <div>
@@ -145,6 +187,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <p>Pour chaque vin on connaît l'acidité, le sucre, les sulfites, la densité, le pH… et l'alcool. C'est la mesure qui sépare le mieux les deux groupes : les bons vins sont plus alcoolisés. Mais les deux distributions se chevauchent largement.</p>
 <p class="small mut">Part de chaque groupe par tranche d'alcool (% vol.).</p>
 <span class="key"><i style="background:var(--bad)"></i>Autres vins</span><span class="key"><i style="background:var(--gold)"></i>Bons vins</span>
+<div class="quiz card" data-m="cave" data-ok="Bravo : l'alcool est la mesure la plus liée à la qualité." data-ko="Pas tout à fait. Regarde où se placent les barres roses dans le graphique."><h3>Quiz : quelle mesure sépare le mieux les bons vins ?</h3><div class="ctrl"><button type="button" data-a="0">Le pH</button><button type="button" data-a="1">L'alcool</button><button type="button" data-a="0">Le sucre</button></div><p class="small qmsg" style="margin-top:10px"></p></div>
 </div>
 <div class="fig" style="min-height:320px"><svg id="hist" role="img" aria-label="Histogramme de l'alcool, bons vins contre autres"></svg></div>
 </div>
@@ -227,6 +270,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <h3 style="margin-top:18px">F1 (bons vins trouvés et justes)</h3>
 <div id="vF1"></div>
 <p class="small mut" id="vNote"></p>
+<div class="card" style="margin-top:20px"><h3>Le pari</h3><p class="small mut">Ton champion a-t-il la meilleure ROC-AUC avec tes réglages du labo ?</p><button class="main" id="pariBtn" type="button">Révéler le résultat</button><p id="pariOut" style="margin:12px 0 0"></p></div>
 </div>
 <div><div class="fig" style="min-height:400px"><svg id="roc" role="img" aria-label="Courbes ROC des trois modèles"></svg></div><p class="small mut" style="text-align:center">Courbes ROC des réglages choisis dans le labo. Plus la courbe monte vite, mieux le modèle classe.</p></div>
 </div>
@@ -249,14 +293,20 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <section class="band" id="choix">
 <div class="in">
 <h2>Le choix dépend de la situation</h2>
+<div class="quiz card" id="q2" data-m="choix" data-ok="Exact : avec très peu d'exemples, les voisins s'en sortent le mieux." data-ko="Non : regarde le stress test « Peu de données »." style="margin:0 0 24px"><h3>Question finale : tu n'as que 5 % des données d'entraînement. Quel modèle prends-tu ?</h3><div class="ctrl" id="q2b"></div><p class="small qmsg" style="margin-top:10px"></p></div>
 <div class="scroll"><table id="cTab"></table></div>
 <div class="three" style="margin-top:28px" id="take"></div>
+<div class="card fin" id="fin" hidden></div>
 </div>
 </section>
 
 <footer class="band green small">
 <div class="in"><p>Données : Wine Quality, vins blancs (4 898 lignes, 937 doublons retirés). Découpage 75 % entraînement, 25 % test, stratifié. Modèles scikit-learn avec standardisation. Un seul découpage : les petits écarts ne sont pas significatifs.</p></div>
 </footer>
+
+<aside class="hud" id="hud" aria-label="Progression du jeu"><svg id="gRing" width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"></svg><div class="hbody"><small id="gK"></small><b id="gT"></b><span id="gX" class="small mut"></span></div><div class="hbtn"><button class="main" id="gGo" type="button">Y aller</button><button id="gMin" type="button" aria-label="Réduire ou agrandir">–</button></div></aside>
+<div id="toast" class="toast" role="status"></div>
+<canvas id="conf" class="conf" aria-hidden="true"></canvas>
 
 <script>
 {
@@ -310,12 +360,12 @@ hs.innerHTML=o});
 $("#leak").innerHTML=`<tr><th>Note</th><th class="n">Classé autre</th><th class="n">Classé bon</th></tr>`+D.leak.map(r=>`<tr><td>${r[0]}</td><td class="n">${nb(r[1])}</td><td class="n">${nb(r[2])}</td></tr>`).join("");
 $("#dupBar").style.width=(D.dups/D.raw_n*100)+"%";
 $("#dupTxt").innerHTML=`<b>${nb(D.dups)}</b> doublons sur ${nb(D.raw_n)} lignes, soit ${pc(D.dups/D.raw_n,1)}. Retirés avant le découpage.`;
-$("#lazy").onclick=()=>{$("#lazyOut").innerHTML=`<div class="big" style="color:var(--ink)">${pc(D.baseline,1)}</div><p class="small">de bonnes réponses… et <b>zéro</b> bon vin trouvé (F1 = 0). L'accuracy seule ment : on jugera au F1 et à la ROC-AUC.</p>`};
+$("#lazy").onclick=()=>{$("#lazyOut").innerHTML=`<div class="big" style="color:var(--ink)">${pc(D.baseline,1)}</div><p class="small">de bonnes réponses… et <b>zéro</b> bon vin trouvé (F1 = 0). L'accuracy seule ment : on jugera au F1 et à la ROC-AUC.</p>`;mDone("pieges")};
 
 // frontières
 let bSel="KNN";const bc=$("#bmap");
 $("#bSeg").innerHTML=M.map(m=>`<button type="button" data-m="${m}" aria-pressed="${m==bSel}">${m}</button>`).join("");
-$("#bSeg").onclick=e=>{const m=e.target.dataset.m;if(!m)return;bSel=m;[...$("#bSeg").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.m==m));drawB()};
+$("#bSeg").onclick=e=>{const m=e.target.dataset.m;if(!m)return;bSel=m;seenB.add(m);if(seenB.size==3)mDone("penser");[...$("#bSeg").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.m==m));drawB()};
 const parse=c=>c.match(/[\d.]+/g).slice(0,3).map(Number);
 const drawB=()=>{const B=D.boundary,W=bc.clientWidth,H=bc.clientHeight,r=devicePixelRatio||1;bc.width=W*r;bc.height=H*r;const g=bc.getContext("2d");g.scale(r,r);
 $("#bName").textContent=`${bSel} · ${INFO[bSel][0]}`;$("#bTxt").textContent=INFO[bSel][1];
@@ -344,7 +394,7 @@ $("#o"+m).innerHTML=`<div class="metrics">${[["Accuracy",r.acc],["Précision",r.
 <div class="cm"><span></span><b>prédit autre</b><b>prédit bon</b><b>vrai autre</b>${cell(c[0][0],t,0)}${cell(c[0][1],t,0)}<b>vrai bon</b>${cell(c[1][0],t,0)}${cell(c[1][1],t,1)}</div>
 <p class="small mut" style="margin-top:10px">${nb(c[1][1])} bons vins trouvés sur ${nb(c[1][0]+c[1][1])} · entraîné en ${fr(r.time,2)} s${r.f1==0?" · <b style='color:var(--ink)'>il ne prédit jamais « bon » : trop peu de neurones</b>":""}</p>`};
 const launch=(m,cb)=>{const b=$("#b"+m),p=$("#p"+m);b.disabled=true;p.style.transition="none";p.style.width="0";requestAnimationFrame(()=>{p.style.transition="width .7s ease";p.style.width="100%"});
-setTimeout(()=>{ran[m]=true;b.disabled=false;b.textContent="Relancer "+m;showRes(m);upV();cb&&cb()},720)};
+setTimeout(()=>{ran[m]=true;if(M.every(x=>ran[x]))setTimeout(()=>mDone("labo"),50);b.disabled=false;b.textContent="Relancer "+m;showRes(m);upV();cb&&cb()},720)};
 M.forEach(m=>{$("#v"+m).textContent=R(m).p;$("#s"+m).oninput=e=>{sel[m]=+e.target.value;$("#v"+m).textContent=R(m).p;if(ran[m])showRes(m);upV()};$("#b"+m).onclick=()=>launch(m)});
 $("#runAll").onclick=()=>{let k=0;M.forEach(m=>launch(m,()=>{if(++k==3)$("#verdict").scrollIntoView()}))};
 $("#scal").innerHTML=M.map(m=>{const[a,b]=D.scaling[m];return `<div class="row"><b>${m}</b><div><div class="track" style="height:12px;margin-bottom:4px"><div class="bar" style="width:${a*150}%;background:var(--bad)"></div></div><div class="track" style="height:12px"><div class="bar" style="width:${b*150}%;background:var(${C[m]})"></div></div></div><span class="val small">${fr(a,2)} → ${fr(b,2)}</span></div>`}).join("")+`<p class="small mut"><span class="key"><i style="background:var(--bad)"></i>sans</span><span class="key"><i style="background:var(--ink)"></i>avec standardisation (couleur du modèle)</span></p>`;
@@ -378,7 +428,7 @@ const n=picks.filter(v=>v!==undefined).length;$("#reveal").disabled=shown||n<10;
 if(shown){const sc=[["Vous",picks.filter((v,i)=>v==W[i].truth).length,"#fb7185"],...M.map(m=>[m,W.filter(w=>w[m]==w.truth).length,`var(${C[m]})`])];
 $("#score").innerHTML=`<h3 style="margin-top:10px">Score de la manche</h3>`+sc.map(([n,v,c])=>`<div class="row"><b>${n}</b><div class="track"><div class="bar" style="width:${v*10}%;background:${c}"></div></div><span class="val">${v} / 10</span></div>`).join("")+`<p class="small">Dix vins ne prouvent rien : c'est un jeu. Les vrais chiffres sont dans le verdict.</p>`}else $("#score").innerHTML=""};
 $("#wines").onclick=e=>{const b=e.target.closest("button");if(!b||shown)return;picks[+b.dataset.i]=+b.dataset.v;renderW()};
-$("#reveal").onclick=()=>{shown=true;renderW()};
+$("#reveal").onclick=()=>{shown=true;renderW();mDone("defi")};
 $("#next").onclick=()=>{round=(round+1)%D.rounds.length;picks=[];shown=false;renderW()};
 renderW();
 
@@ -388,7 +438,7 @@ data:{lab:"Peu de données",met:"ROC-AUC",lv:l=>`${l} % des données d'entraîne
 imb:{lab:"Classe rare",met:"Recall des bons vins",lv:l=>`${l} % de bons vins dans l'entraînement`,txt:"On retire des bons vins de l'entraînement. Sans correction (pondération, SMOTE, seuil), aucun modèle ne retrouve la classe rare.",u:l=>l+" %"}};
 let sK="noise";const sl=$("#sLv"),sv=$("#sLine");
 $("#sSeg").innerHTML=Object.keys(ST).map(k=>`<button type="button" data-k="${k}" aria-pressed="${k==sK}">${ST[k].lab}</button>`).join("");
-$("#sSeg").onclick=e=>{const k=e.target.dataset.k;if(!k)return;sK=k;sl.max=D.stress[k].levels.length-1;sl.value=0;[...$("#sSeg").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.k==k));upS()};
+$("#sSeg").onclick=e=>{const k=e.target.dataset.k;if(!k)return;sK=k;seenS.add(k);if(seenS.size==3)mDone("pression");sl.max=D.stress[k].levels.length-1;sl.value=0;[...$("#sSeg").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.k==k));upS()};
 const drawS=()=>{const S=D.stress[sK],L=S.levels,W=sv.clientWidth,H=sv.clientHeight,ml=46,mr=70,mt=16,mb=40,pw=W-ml-mr,ph=H-mt-mb,i0=+sl.value;
 const X=i=>ml+pw*i/(L.length-1),Y=v=>mt+ph*(1-v);let o="";
 for(let k=0;k<=4;k++){const v=k/4;o+=`<line x1="${ml}" x2="${ml+pw}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${ml-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--mut)">${fr(v,2)}</text>`}
@@ -559,7 +609,7 @@ $("#aPrev").disabled=A.step==0;$("#aNext").disabled=A.step==last;$("#aPlay").tex
 $("#aK").hidden=A.demo!="knn";$("#aKv").textContent=A.k;$("#aHint").textContent=DEM[A.demo].hint;$("#afig").classList.toggle("click",!!DEM[A.demo].click);
 [...$("#aSeg").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.d==A.demo))}
 function goA(i,play){clearTimeout(hold);cancelAnimationFrame(raf);A.step=Math.max(0,Math.min(i,caps().length-1));if(play!==undefined)A.play=play;A.t0=performance.now();uiA();
-const f=now=>{const p=RM?1:cl01((now-A.t0)/1300);drawA(p);if(p<1)raf=requestAnimationFrame(f);else{if(A.play&&A.step<caps().length-1)hold=setTimeout(()=>{if(A.play)goA(A.step+1)},1500);else if(A.play){A.play=false}uiA()}};raf=requestAnimationFrame(f)}
+const f=now=>{const p=RM?1:cl01((now-A.t0)/1300);drawA(p);if(p<1)raf=requestAnimationFrame(f);else{if(A.step==caps().length-1)mDone("anim");if(A.play&&A.step<caps().length-1)hold=setTimeout(()=>{if(A.play)goA(A.step+1)},1500);else if(A.play){A.play=false}uiA()}};raf=requestAnimationFrame(f)}
 $("#aSeg").innerHTML=Object.entries(DEM).map(([k,v])=>`<button type="button" data-d="${k}">${v.lab}</button>`).join("");
 $("#aSeg").onclick=e=>{const d=e.target.dataset.d;if(!d)return;A.demo=d;goA(0,true)};
 $("#aSteps").onclick=e=>{const b=e.target.closest("button");if(b)goA(+b.dataset.i,false)};
@@ -569,6 +619,52 @@ $("#aKr").oninput=e=>{A.k=+e.target.value;$("#aKv").textContent=A.k;if(A.step<3)
 av.addEventListener("click",e=>{if(A.demo!="knn")return;const r=av.getBoundingClientRect(),b=box(av.clientWidth,av.clientHeight),x=(e.clientX-r.left-b.ox)/b.S,y=1-(e.clientY-r.top-b.oy)/b.S;if(x<0||x>1||y<0||y>1)return;A.nw=[x,y];goA(1,true)});
 document.addEventListener("keydown",e=>{const t=$("#anim").getBoundingClientRect();if(t.top>innerHeight*.5||t.bottom<innerHeight*.3||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key=="ArrowRight")goA(A.step+1,false);if(e.key=="ArrowLeft")goA(A.step-1,false)});
 uiA();watch(av,()=>drawA(A.p));
+
+// ---------- mode jeu ----------
+const MS=[["jeu","Choisis ton champion","Tourne la roue ou choisis un modèle"],["cave","Quiz de la cave","Réponds à la question sur l'alcool"],["pieges","Démasque le paresseux","Lance le modèle paresseux"],["anim","Sous le capot","Regarde une démo animée jusqu'au bout"],["penser","Trois cartes","Affiche les trois frontières"],["labo","Chef de labo","Lance les trois modèles"],["defi","Le duel","Termine une manche du défi"],["pression","Crash test","Essaie les trois stress tests"],["verdict","Le pari","Découvre si ton champion a gagné"],["choix","Question finale","Réponds à la dernière question"]];
+const seenB=new Set([bSel]),seenS=new Set([sK]);
+let GS={done:[],champ:null};
+try{const v=JSON.parse(localStorage.getItem("vinjeu")||"null");if(v&&Array.isArray(v.done))GS={done:v.done.filter(d=>MS.some(m=>m[0]==d)),champ:M.includes(v.champ)?v.champ:null}}catch(e){}
+const save=()=>{try{localStorage.setItem("vinjeu",JSON.stringify(GS))}catch(e){}};
+let tt=0;
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),2600)}
+function boom(){if(RM)return;const cv=$("#conf"),g=cv.getContext("2d"),W=cv.width=innerWidth,H=cv.height=innerHeight,cs=["#fb7185","#fbbf24","#38bdf8","#a78bfa","#e11d48"];
+const P=Array.from({length:90},()=>({x:W/2,y:H*.3,vx:(Math.random()-.5)*15,vy:-Math.random()*12-4,c:cs[Math.random()*5|0],r:Math.random()*7+4,a:Math.random()*6}));const t0=performance.now();
+const f=now=>{g.clearRect(0,0,W,H);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.45;p.a+=.2;g.save();g.translate(p.x,p.y);g.rotate(p.a);g.fillStyle=p.c;g.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);g.restore()});if(now-t0<1700)requestAnimationFrame(f);else g.clearRect(0,0,W,H)};requestAnimationFrame(f)}
+function mDone(id){if(GS.done.includes(id))return;GS.done.push(id);save();const m=MS.find(x=>x[0]==id);toast(`Mission réussie : ${m[1]} · +100 XP`);boom();hud();if(GS.done.length==MS.length)setTimeout(fin,900)}
+function hud(){const n=GS.done.length,N=MS.length,nx=MS.find(m=>!GS.done.includes(m[0])),r=22,c=2*Math.PI*r;
+$("#gRing").innerHTML=`<circle cx="28" cy="28" r="${r}" fill="none" stroke="var(--line)" stroke-width="6"/><circle cx="28" cy="28" r="${r}" fill="none" stroke="var(--gold)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${c*n/N} ${c}" transform="rotate(-90 28 28)" style="transition:stroke-dasharray .6s"/><text x="28" y="33" text-anchor="middle" font-size="14" font-weight="800" fill="var(--ink)">${n}/${N}</text>`;
+$("#gK").textContent=nx?`Mission ${MS.indexOf(nx)+1} · ${nx[1]}`:"Toutes les missions réussies";$("#gT").textContent=nx?nx[2]:"Bravo, sommelier des données !";$("#gX").textContent=`${nb(n*100)} XP`;
+$("#gGo").textContent=nx?"Y aller":"Rejouer";
+document.querySelectorAll(".nav a").forEach(a=>a.classList.toggle("done",GS.done.includes(a.getAttribute("href").slice(1))));
+document.querySelectorAll(".mission").forEach(el=>{const id=el.dataset.m,i=MS.findIndex(m=>m[0]==id),ok=GS.done.includes(id);el.classList.toggle("ok",ok);el.innerHTML=`<b>Mission ${i+1}</b>${MS[i][2]}<span>${ok?"réussie ✓":"+100 XP"}</span>`})}
+MS.forEach(([id])=>{const s=$("#"+id);if(s)s.insertAdjacentHTML("afterbegin",`<div class="in"><p class="mission" data-m="${id}"></p></div>`)});
+$("#gGo").onclick=()=>{const nx=MS.find(m=>!GS.done.includes(m[0]));if(nx){$("#"+nx[0]).scrollIntoView({behavior:RM?"auto":"smooth"});return}
+GS={done:[],champ:null};save();seenB.clear();seenB.add(bSel);seenS.clear();seenS.add(sK);$("#champ").textContent="";$("#fin").hidden=true;$("#pariOut").textContent="";
+document.querySelectorAll(".quiz button").forEach(b=>b.classList.remove("right","wrong"));document.querySelectorAll(".qmsg").forEach(q=>q.textContent="");hud();$("#jeu").scrollIntoView()};
+$("#gMin").onclick=()=>{const h=$("#hud");h.classList.toggle("min");$("#gMin").textContent=h.classList.contains("min")?"+":"–"};
+// roue
+const wh=$("#wheel"),pt=a=>{const r=a*Math.PI/180;return `${(100+96*Math.sin(r)).toFixed(2)},${(100-96*Math.cos(r)).toFixed(2)}`};
+wh.innerHTML=M.map((m,i)=>{const a0=i*120,a1=a0+120,ca=(a0+60)*Math.PI/180;return `<path d="M100,100 L${pt(a0)} A96,96 0 0 1 ${pt(a1)} Z" fill="var(${C[m]})" stroke="var(--bg)" stroke-width="3"/><text x="${100+58*Math.sin(ca)}" y="${106-58*Math.cos(ca)}" text-anchor="middle" font-size="18" font-weight="800" fill="#fff" transform="rotate(${a0+60} ${100+58*Math.sin(ca)} ${100-58*Math.cos(ca)})">${m}</text>`}).join("")+`<circle cx="100" cy="100" r="16" fill="var(--bg)" stroke="var(--line)" stroke-width="3"/>`;
+let rot=0,spinning=false;
+const setChamp=m=>{GS.champ=m;save();$("#champ").innerHTML=`Ton champion : <b style="color:var(${C[m]})">${m}</b>. Rendez-vous au verdict pour savoir s'il a gagné.`;mDone("jeu")};
+$("#pick").onclick=e=>{const b=e.target.closest("button");if(!b||spinning)return;
+if(b.id!="spin"){setChamp(b.dataset.c);return}
+const i=Math.floor(Math.random()*3),c=i*120+60;rot+=360*5+((360-c-rot%360)%360+360)%360;spinning=true;b.disabled=true;
+wh.style.transition=RM?"none":"";wh.style.transform=`rotate(${rot}deg)`;setTimeout(()=>{spinning=false;b.disabled=false;setChamp(M[i])},RM?50:3300)};
+if(GS.champ)$("#champ").innerHTML=`Ton champion : <b style="color:var(${C[GS.champ]})">${GS.champ}</b>. Rendez-vous au verdict pour savoir s'il a gagné.`;
+// quiz
+$("#q2").dataset.ok=`Exact : avec 5 % des données, ${lo} garde la meilleure ROC-AUC.`;
+$("#q2b").innerHTML=M.map(m=>`<button type="button" data-a="${m==lo?1:0}">${m}</button>`).join("");
+document.querySelectorAll(".quiz").forEach(q=>{q.onclick=e=>{const b=e.target.closest("button[data-a]");if(!b)return;const ok=b.dataset.a=="1";b.classList.remove("wrong");void b.offsetWidth;b.classList.add(ok?"right":"wrong");q.querySelector(".qmsg").textContent=ok?q.dataset.ok:q.dataset.ko;if(ok)mDone(q.dataset.m)}});
+// pari
+$("#pariBtn").onclick=()=>{if(!GS.champ){$("#pariOut").textContent="Choisis d'abord un champion dans le chapitre « Le jeu ».";return}
+const best=M.slice().sort((a,b)=>R(b).auc-R(a).auc)[0],ch=GS.champ;
+$("#pariOut").innerHTML=ch==best?`<b>Gagné !</b> ${ch} a la meilleure ROC-AUC (${fr(R(ch).auc)}).`:`<b>Perdu.</b> ${ch} (${fr(R(ch).auc)}) est battu par ${best} (${fr(R(best).auc)}). Astuce : retourne au labo et change ses réglages, puis réessaie.`;mDone("verdict")};
+function fin(){const ch=GS.champ,best=M.slice().sort((a,b)=>R(b).auc-R(a).auc)[0];const f=$("#fin");f.hidden=false;
+f.innerHTML=`<div class="big">${nb(MS.length*100)} XP</div><h2 style="margin-top:10px">Bravo, sommelier des données !</h2><p style="margin:0 auto 14px">Tu as réussi les ${MS.length} missions. ${ch?`Ton champion était ${ch}, ${ch==best?"et il a gagné le pari.":`mais c'est ${best} qui classe le mieux avec tes réglages.`}`:""} Le vrai message du projet : aucun modèle ne gagne partout.</p><button class="main" type="button" id="again">Rejouer</button>`;
+$("#again").onclick=()=>$("#gGo").click();boom()}
+hud();if(GS.done.length==MS.length)fin();
 
 // thème
 const redraw=()=>draws.forEach(f=>f());
