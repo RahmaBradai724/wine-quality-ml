@@ -146,14 +146,14 @@ footer.band{padding-bottom:120px}
 </head>
 <body>
 <nav class="nav" aria-label="Chapitres">
-<a href="#jeu">Le jeu</a><a href="#cave">La cave</a><a href="#pieges">Les pièges</a><a href="#anim">Comment ça marche</a><a href="#penser">Trois façons de penser</a><a href="#labo">Le labo</a><a href="#defi">Le défi</a><a href="#verdict">Le verdict</a><a href="#pression">Sous pression</a><a href="#choix">Le choix</a>
+<a href="#jeu">Jeu</a><a href="#cave">Cave</a><a href="#pieges">Pièges</a><a href="#anim">Démo</a><a href="#penser">Modèles</a><a href="#labo">Labo</a><a href="#defi">Défi</a><a href="#verdict">Verdict</a><a href="#pression">Stress</a><a href="#choix">Choix</a>
 </nav>
 
 <header class="band green">
 <div class="in hero">
 <div>
 <h1>Peut-on goûter un vin avec des maths ?</h1>
-<p>Des milliers de vins blancs, onze mesures chimiques, une note de dégustation. Trois algorithmes, KNN, SVM et un réseau de neurones, essaient de deviner lesquels sont bons. On les suit, on les teste, on joue contre eux.</p>
+<p>3 modèles (KNN, SVM, MLP) essaient de trouver les bons vins. Qui gagne ?</p>
 <div class="figs">
 <div><div class="big" id="hN"></div><div class="small mut">vins après nettoyage</div></div>
 <div><div class="big" id="hP"></div><div class="small mut">sont bons (note ≥ 7)</div></div>
@@ -163,7 +163,7 @@ footer.band{padding-bottom:120px}
 </div>
 <div>
 <div class="fig glass"><canvas id="glass" role="img" aria-label="Verre rempli de points : un point pour quatre vins, les bons vins en rose"></canvas></div>
-<p class="small" style="text-align:center;margin:8px auto 0">Un point = 4 vins · <span style="color:#fb7185">rose = bon vin</span>. Les bons sont mélangés aux autres : c'est tout le problème.</p>
+<p class="small" style="text-align:center;margin:8px auto 0"><span style="color:#fb7185">Rose = bon vin</span>. Ils sont mélangés aux autres.</p>
 </div>
 </div>
 </header>
@@ -171,8 +171,8 @@ footer.band{padding-bottom:120px}
 <section class="band tint" id="jeu">
 <div class="in two" style="align-items:center">
 <div>
-<h2>Le jeu commence : choisis ton champion</h2>
-<p>Dix missions t'attendent, une par chapitre. Chaque mission réussie rapporte 100 XP et remplit la roue de progression en bas de l'écran. Pour commencer, parie sur le modèle qui gagnera à la fin : tourne la roue ou choisis toi-même.</p>
+<h2>Choisis ton champion</h2>
+<p>10 missions, +100 XP chacune. Parie sur le gagnant.</p>
 <div class="ctrl" id="pick"><button class="main" id="spin" type="button">Tourner la roue</button><button type="button" data-c="KNN">KNN</button><button type="button" data-c="SVM">SVM</button><button type="button" data-c="MLP">MLP</button></div>
 <p id="champ" style="margin-top:18px;font-size:18px"></p>
 </div>
@@ -183,11 +183,10 @@ footer.band{padding-bottom:120px}
 <section class="band" id="cave">
 <div class="in two">
 <div>
-<h2>Dans la cave, l'alcool trahit les bons vins</h2>
-<p>Pour chaque vin on connaît l'acidité, le sucre, les sulfites, la densité, le pH… et l'alcool. C'est la mesure qui sépare le mieux les deux groupes : les bons vins sont plus alcoolisés. Mais les deux distributions se chevauchent largement.</p>
-<p class="small mut">Part de chaque groupe par tranche d'alcool (% vol.).</p>
+<h2>L'alcool trahit les bons vins</h2>
+<p>Plus d'alcool = souvent meilleur vin. Mais pas toujours.</p>
 <span class="key"><i style="background:var(--bad)"></i>Autres vins</span><span class="key"><i style="background:var(--gold)"></i>Bons vins</span>
-<div class="quiz card" data-m="cave" data-ok="Bravo : l'alcool est la mesure la plus liée à la qualité." data-ko="Pas tout à fait. Regarde où se placent les barres roses dans le graphique."><h3>Quiz : quelle mesure sépare le mieux les bons vins ?</h3><div class="ctrl"><button type="button" data-a="0">Le pH</button><button type="button" data-a="1">L'alcool</button><button type="button" data-a="0">Le sucre</button></div><p class="small qmsg" style="margin-top:10px"></p></div>
+<div class="quiz card" data-m="cave" data-ok="Bravo, c'est l'alcool !" data-ko="Non. Regarde les barres roses."><h3>Quiz : quelle mesure compte le plus ?</h3><div class="ctrl"><button type="button" data-a="0">Le pH</button><button type="button" data-a="1">L'alcool</button><button type="button" data-a="0">Le sucre</button></div><p class="small qmsg" style="margin-top:10px"></p></div>
 </div>
 <div class="fig" style="min-height:320px"><svg id="hist" role="img" aria-label="Histogramme de l'alcool, bons vins contre autres"></svg></div>
 </div>
@@ -195,20 +194,19 @@ footer.band{padding-bottom:120px}
 
 <section class="band tint" id="pieges">
 <div class="in">
-<h2>Trois pièges avant d'entraîner quoi que ce soit</h2>
-<p>Un modèle peut avoir l'air brillant pour de mauvaises raisons. On a vérifié trois choses.</p>
+<h2>3 pièges à éviter</h2>
 <div class="three" style="margin-top:20px">
-<div class="card"><h3>La réponse cachée dans les données</h3><p class="small mut">La colonne quality_raw donne la note. Note 7 ou plus = bon vin, sans exception. La garder, c'est tricher : on la supprime.</p><div class="scroll"><table class="small" id="leak"></table></div></div>
-<div class="card"><h3>Des vins en double</h3><p class="small mut">Des lignes identiques pourraient finir dans l'entraînement et dans le test : le modèle reconnaîtrait des vins déjà vus.</p><div class="track" style="height:30px;margin:18px 0 8px"><div class="bar" id="dupBar" style="background:var(--gold)"></div></div><p class="small" id="dupTxt"></p></div>
-<div class="card"><h3>Le modèle paresseux</h3><p class="small mut">Il répond « mauvais » à chaque fois. Combien de vins devine-t-il ?</p><button id="lazy">Lancer le modèle paresseux</button><div id="lazyOut" style="margin-top:16px" class="small mut">Pas encore lancé.</div></div>
+<div class="card"><h3>La réponse cachée</h3><p class="small mut">quality_raw donne la réponse. Supprimée.</p><div class="scroll"><table class="small" id="leak"></table></div></div>
+<div class="card"><h3>Les doublons</h3><p class="small mut">Même vin en train et en test = triche. Supprimés.</p><div class="track" style="height:30px;margin:18px 0 8px"><div class="bar" id="dupBar" style="background:var(--gold)"></div></div><p class="small" id="dupTxt"></p></div>
+<div class="card"><h3>Le modèle paresseux</h3><p class="small mut">Il dit toujours « mauvais ».</p><button id="lazy">Lancer</button><div id="lazyOut" style="margin-top:16px" class="small mut">Pas encore lancé.</div></div>
 </div>
 </div>
 </section>
 
 <section class="band" id="anim">
 <div class="in">
-<h2>Dans la tête des modèles</h2>
-<p>Choisissez une démonstration, lancez-la, ou avancez étape par étape pour voir chaque opération se dérouler.</p>
+<h2>Comment ça marche ?</h2>
+<p>Choisis un modèle et appuie sur Lecture.</p>
 <div class="seg" id="aSeg" role="group" aria-label="Démonstration"></div>
 <div class="anim">
 <div>
@@ -226,11 +224,11 @@ footer.band{padding-bottom:120px}
 <section class="band tint" id="penser">
 <div class="in two">
 <div>
-<h2>Trois façons de penser</h2>
+<h2>3 façons de penser</h2>
 <div class="seg" id="bSeg" role="group" aria-label="Modèle affiché"></div>
 <h3 id="bName"></h3>
 <p id="bTxt"></p>
-<p class="small mut">Pour dessiner la frontière, chaque modèle n'apprend ici qu'avec deux mesures : l'alcool (horizontal) et l'acidité volatile (vertical). Rose : le modèle pense « bon vin ». Les points sont de vrais vins de test.</p>
+<p class="small mut">Zone rose = le modèle dit « bon vin ».</p>
 </div>
 <div class="fig" style="min-height:400px"><canvas id="bmap" role="img" aria-label="Frontière de décision du modèle choisi"></canvas></div>
 </div>
@@ -238,13 +236,12 @@ footer.band{padding-bottom:120px}
 
 <section class="band" id="labo">
 <div class="in">
-<h2>Le labo : lancez les modèles vous-même</h2>
-<p>Réglez le paramètre principal, appuyez sur Lancer, lisez le résultat sur les <span id="lT"></span> vins de test. Chaque combinaison a été réellement entraînée avec scikit-learn ; les résultats sont enregistrés pour que la page reste instantanée.</p>
+<h2>Le labo</h2>
+<p>Règle, lance, compare. <span id="lT" hidden></span></p>
 <p><button class="main" id="runAll">Tout lancer et comparer</button></p>
 <div class="three" id="lab"></div>
 <div class="card" style="margin-top:20px">
-<h3>Un détail qui change tout : la mise à l'échelle</h3>
-<p class="small mut">F1 avec les réglages par défaut, sans puis avec standardisation des mesures. Les sulfites se comptent en dizaines, la densité tourne autour de 1 : sans remise à l'échelle, les distances n'ont plus de sens.</p>
+<h3>Sans mise à l'échelle → F1</h3>
 <div id="scal"></div>
 </div>
 </div>
@@ -252,8 +249,8 @@ footer.band{padding-bottom:120px}
 
 <section class="band green" id="defi">
 <div class="in">
-<h2>Le défi : vous contre les machines</h2>
-<p>Dix vins anonymes, cinq bons et cinq autres. Pour chacun, votez. Indice : les bons vins ont souvent plus d'alcool et moins d'acidité volatile.</p>
+<h2>Toi contre les machines</h2>
+<p>Bon ou ordinaire ? Indice : regarde l'alcool.</p>
 <div class="wines" id="wines"></div>
 <p><button class="main" id="reveal" disabled>Révéler les réponses</button> <button id="next">Manche suivante</button> <span class="small" id="rInfo" style="margin-left:8px"></span></p>
 <div id="score" class="score" style="max-width:640px"></div>
@@ -267,19 +264,19 @@ footer.band{padding-bottom:120px}
 <p id="vTxt"></p>
 <h3 style="margin-top:18px">ROC-AUC</h3>
 <div id="vAuc"></div>
-<h3 style="margin-top:18px">F1 (bons vins trouvés et justes)</h3>
+<h3 style="margin-top:18px">F1</h3>
 <div id="vF1"></div>
 <p class="small mut" id="vNote"></p>
-<div class="card" style="margin-top:20px"><h3>Le pari</h3><p class="small mut">Ton champion a-t-il la meilleure ROC-AUC avec tes réglages du labo ?</p><button class="main" id="pariBtn" type="button">Révéler le résultat</button><p id="pariOut" style="margin:12px 0 0"></p></div>
+<div class="card" style="margin-top:20px"><h3>Le pari</h3><button class="main" id="pariBtn" type="button">Révéler le résultat</button><p id="pariOut" style="margin:12px 0 0"></p></div>
 </div>
-<div><div class="fig" style="min-height:400px"><svg id="roc" role="img" aria-label="Courbes ROC des trois modèles"></svg></div><p class="small mut" style="text-align:center">Courbes ROC des réglages choisis dans le labo. Plus la courbe monte vite, mieux le modèle classe.</p></div>
+<div><div class="fig" style="min-height:400px"><svg id="roc" role="img" aria-label="Courbes ROC des trois modèles"></svg></div><p class="small mut" style="text-align:center">Plus la courbe monte vite, mieux c'est.</p></div>
 </div>
 </section>
 
 <section class="band tint" id="pression">
 <div class="in two">
 <div>
-<h2>Sous pression, le classement change</h2>
+<h2>Sous pression</h2>
 <div class="seg" id="sSeg" role="group" aria-label="Type de stress"></div>
 <p id="sTxt"></p>
 <label for="sLv" class="small"><b id="sLvTxt"></b></label>
@@ -292,8 +289,8 @@ footer.band{padding-bottom:120px}
 
 <section class="band" id="choix">
 <div class="in">
-<h2>Le choix dépend de la situation</h2>
-<div class="quiz card" id="q2" data-m="choix" data-ok="Exact : avec très peu d'exemples, les voisins s'en sortent le mieux." data-ko="Non : regarde le stress test « Peu de données »." style="margin:0 0 24px"><h3>Question finale : tu n'as que 5 % des données d'entraînement. Quel modèle prends-tu ?</h3><div class="ctrl" id="q2b"></div><p class="small qmsg" style="margin-top:10px"></p></div>
+<h2>Alors, lequel choisir ?</h2>
+<div class="quiz card" id="q2" data-m="choix" data-ok="Exact : avec très peu d'exemples, les voisins s'en sortent le mieux." data-ko="Non. Regarde « Peu de données »." style="margin:0 0 24px"><h3>Dernière question : très peu de données. Lequel ?</h3><div class="ctrl" id="q2b"></div><p class="small qmsg" style="margin-top:10px"></p></div>
 <div class="scroll"><table id="cTab"></table></div>
 <div class="three" style="margin-top:28px" id="take"></div>
 <div class="card fin" id="fin" hidden></div>
@@ -301,7 +298,7 @@ footer.band{padding-bottom:120px}
 </section>
 
 <footer class="band green small">
-<div class="in"><p>Données : Wine Quality, vins blancs (4 898 lignes, 937 doublons retirés). Découpage 75 % entraînement, 25 % test, stratifié. Modèles scikit-learn avec standardisation. Un seul découpage : les petits écarts ne sont pas significatifs.</p></div>
+<div class="in"><p>Données : Wine Quality (vins blancs) · scikit-learn</p></div>
 </footer>
 
 <aside class="hud" id="hud" aria-label="Progression du jeu"><svg id="gRing" width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"></svg><div class="hbody"><small id="gK"></small><b id="gT"></b><span id="gX" class="small mut"></span></div><div class="hbtn"><button class="main" id="gGo" type="button">Y aller</button><button id="gMin" type="button" aria-label="Réduire ou agrandir">–</button></div></aside>
@@ -319,9 +316,9 @@ const nb=v=>v.toLocaleString("fr-FR");
 const probe=document.createElement("i");probe.style.display="none";document.body.appendChild(probe);
 const col=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
 const C={KNN:"--knn",SVM:"--svm",MLP:"--mlp"};
-const INFO={KNN:["Les voisins","Pour juger un vin, KNN regarde les vins qui lui ressemblent le plus et les laisse voter. Sa frontière suit les données au plus près : elle est découpée, presque en mosaïque."],
-SVM:["La frontière","Le SVM cherche la frontière la plus large possible entre les deux groupes, puis la courbe grâce à un noyau. Résultat : une limite lisse et régulière."],
-MLP:["Le réseau","Le réseau de neurones combine les mesures à travers des couches de neurones. Il peut dessiner des formes souples, à condition d'avoir assez d'exemples."]};
+const INFO={KNN:["Les voisins","Il demande aux vins voisins et ils votent."],
+SVM:["La frontière","Il trace la frontière la plus large possible."],
+MLP:["Le réseau","Des couches de neurones apprennent des formes souples."]};
 const PNAME={KNN:"Voisins k",SVM:"Pénalité C",MLP:"Neurones"};
 const draws=[];
 const watch=(el,fn)=>{draws.push(fn);const ro=new ResizeObserver(fn);ro.observe(el)};
@@ -359,8 +356,8 @@ hs.innerHTML=o});
 // pièges
 $("#leak").innerHTML=`<tr><th>Note</th><th class="n">Classé autre</th><th class="n">Classé bon</th></tr>`+D.leak.map(r=>`<tr><td>${r[0]}</td><td class="n">${nb(r[1])}</td><td class="n">${nb(r[2])}</td></tr>`).join("");
 $("#dupBar").style.width=(D.dups/D.raw_n*100)+"%";
-$("#dupTxt").innerHTML=`<b>${nb(D.dups)}</b> doublons sur ${nb(D.raw_n)} lignes, soit ${pc(D.dups/D.raw_n,1)}. Retirés avant le découpage.`;
-$("#lazy").onclick=()=>{$("#lazyOut").innerHTML=`<div class="big" style="color:var(--ink)">${pc(D.baseline,1)}</div><p class="small">de bonnes réponses… et <b>zéro</b> bon vin trouvé (F1 = 0). L'accuracy seule ment : on jugera au F1 et à la ROC-AUC.</p>`;mDone("pieges")};
+$("#dupTxt").innerHTML=`<b>${nb(D.dups)}</b> doublons retirés (${pc(D.dups/D.raw_n,1)}).`;
+$("#lazy").onclick=()=>{$("#lazyOut").innerHTML=`<div class="big" style="color:var(--ink)">${pc(D.baseline,1)}</div><p class="small">de bonnes réponses, mais <b>0</b> bon vin trouvé. L'accuracy ment.</p>`;mDone("pieges")};
 
 // frontières
 let bSel="KNN";const bc=$("#bmap");
@@ -410,11 +407,11 @@ watch(rc,drawRoc);
 const rows=(items,lo)=>items.map(([n,v,c])=>`<div class="row"><span>${n}</span><div class="track"><div class="bar" style="width:${Math.max(1,(v-lo)/(1-lo)*100)}%;background:${c}"></div></div><span class="val">${fr(v)}</span></div>`).join("");
 function upV(){const a=M.map(m=>[m,R(m).auc]).sort((x,y)=>y[1]-x[1]),w=a[0][0],gap=a[0][1]-a[1][1];
 $("#vTitle").textContent=gap<.02?`${w} et ${a[1][0]} sont au coude-à-coude`:`${w} classe le mieux les vins`;
-$("#vTxt").textContent=gap<.02?`Avec vos réglages, l'écart d'AUC n'est que de ${fr(gap)} : trop faible pour désigner un vainqueur sur un seul découpage.`:`Avec vos réglages, ${w} devance ${a[1][0]} de ${fr(gap)} point d'AUC. Mais une simple règle « plus de ${fr(D.rule.thr,1)} % d'alcool = bon vin » atteint déjà ${fr(D.rule.auc)} : la chimie ne dit pas tout du goût.`;
+$("#vTxt").textContent=gap<.02?`Écart trop petit : égalité.`:`${w} devant ${a[1][0]} de ${fr(gap)}.`;
 const rule=["Règle alcool",D.rule.auc,"var(--bad)"];
 $("#vAuc").innerHTML=rows([...M.map(m=>[m,R(m).auc,`var(${C[m]})`]),rule],.5);
 $("#vF1").innerHTML=rows([...M.map(m=>[m,R(m).f1,`var(${C[m]})`]),["Règle alcool",D.rule.f1,"var(--bad)"]],0);
-$("#vNote").textContent=`AUC : barres à partir de 0,5 (le hasard). Réglages : ${M.map(m=>`${m} ${PNAME[m].toLowerCase()} ${R(m).p}`).join(", ")}.`;drawRoc()}
+$("#vNote").textContent="";drawRoc()}
 upV();
 
 // défi
@@ -433,9 +430,9 @@ $("#next").onclick=()=>{round=(round+1)%D.rounds.length;picks=[];shown=false;ren
 renderW();
 
 // stress
-const ST={noise:{lab:"Bruit",met:"F1",lv:l=>`Bruit de ${fr(l,2)} écart-type`,txt:"On ajoute de l'erreur aux mesures des vins de test, comme un capteur imprécis. Le SVM, dont la frontière est très ajustée, perd pied le premier.",u:l=>fr(l,2)},
-data:{lab:"Peu de données",met:"ROC-AUC",lv:l=>`${l} % des données d'entraînement`,txt:"On entraîne avec une partie seulement des vins. Le réseau de neurones a besoin d'exemples : avec 5 %, il décroche ; avec tout, il passe devant.",u:l=>l+" %"},
-imb:{lab:"Classe rare",met:"Recall des bons vins",lv:l=>`${l} % de bons vins dans l'entraînement`,txt:"On retire des bons vins de l'entraînement. Sans correction (pondération, SMOTE, seuil), aucun modèle ne retrouve la classe rare.",u:l=>l+" %"}};
+const ST={noise:{lab:"Bruit",met:"F1",lv:l=>`Bruit de ${fr(l,2)} écart-type`,txt:"Mesures imprécises : le SVM craque en premier.",u:l=>fr(l,2)},
+data:{lab:"Peu de données",met:"ROC-AUC",lv:l=>`${l} % des données d'entraînement`,txt:"Peu d'exemples : le MLP décroche.",u:l=>l+" %"},
+imb:{lab:"Classe rare",met:"Recall des bons vins",lv:l=>`${l} % de bons vins dans l'entraînement`,txt:"Bons vins rares : tous échouent.",u:l=>l+" %"}};
 let sK="noise";const sl=$("#sLv"),sv=$("#sLine");
 $("#sSeg").innerHTML=Object.keys(ST).map(k=>`<button type="button" data-k="${k}" aria-pressed="${k==sK}">${ST[k].lab}</button>`).join("");
 $("#sSeg").onclick=e=>{const k=e.target.dataset.k;if(!k)return;sK=k;seenS.add(k);if(seenS.size==3)mDone("pression");sl.max=D.stress[k].levels.length-1;sl.value=0;[...$("#sSeg").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.k==k));upS()};
@@ -455,15 +452,15 @@ sl.oninput=upS;upS();
 // choix
 const S=D.stress,sp=S.speed,lowI=0,best=(o,i)=>M.slice().sort((a,b)=>o[b][i]-o[a][i]);
 const lo=best(S.data,lowI)[0],ni=S.noise.levels.length-1,nb2=best(S.noise,ni),fast=M.slice().sort((a,b)=>sp[a][1]-sp[b][1])[0],full=best(S.data,S.data.levels.length-1)[0];
-$("#cTab").innerHTML=`<tr><th>Situation</th><th>Choix</th><th>Pourquoi</th></tr>`+[
-["Beaucoup de données, meilleur classement",full,`ROC-AUC ${fr(S.data[full][S.data.levels.length-1])} avec toutes les données`],
+$("#cTab").innerHTML=`<tr><th>Situation</th><th>Choix</th></tr>`+[
+["Beaucoup de données",full,`ROC-AUC ${fr(S.data[full][S.data.levels.length-1])} avec toutes les données`],
 ["Très peu de données",lo,`ROC-AUC ${fr(S.data[lo][0])} avec 5 % des données, contre ${fr(Math.min(...M.map(m=>S.data[m][0])))} pour le plus faible`],
-["Prédire très vite",fast,`${fr(sp[fast][1],1)} ms pour 1 000 vins (${M.filter(m=>m!=fast).map(m=>`${m} ${fr(sp[m][1],1)}`).join(", ")})`],
+["Besoin de vitesse",fast,`${fr(sp[fast][1],1)} ms pour 1 000 vins (${M.filter(m=>m!=fast).map(m=>`${m} ${fr(sp[m][1],1)}`).join(", ")})`],
 ["Mesures bruitées",`${nb2[0]} ou ${nb2[1]}`,`le ${nb2[2]} tombe à F1 ${fr(S.noise[nb2[2]][ni],2)} avec un bruit fort`],
-["Bons vins très rares","Aucun seul","pondérer les classes, SMOTE ou ajuster le seuil"]].map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td></tr>`).join("");
-$("#take").innerHTML=[["Le prétraitement d'abord",`Sans standardisation, le SVM tombe à F1 ${fr(D.scaling.SVM[0],2)}. Avec : ${fr(D.scaling.SVM[1],2)}. Nettoyer et mettre à l'échelle pèse plus que le choix du modèle.`],
-["Aucun modèle ne gagne partout","KNN, SVM et MLP gagnent chacun dans une situation. La bonne question n'est pas « lequel est le meilleur ? » mais « dans quelles conditions ? »."],
-["La chimie ne dit pas tout",`Une règle sur l'alcool atteint une AUC de ${fr(D.rule.auc)}, proche des modèles. Le goût reste en partie subjectif : le F1 plafonne vers 0,5.`]].map(t=>`<div class="card"><h3>${t[0]}</h3><p class="small mut" style="margin:0">${t[1]}</p></div>`).join("");
+["Bons vins très rares","Aucun (il faut rééquilibrer)",""]].map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td></tr>`).join("");
+$("#take").innerHTML=[["Le prétraitement d'abord",`Bien préparer les données compte plus que le modèle.`],
+["Aucun modèle ne gagne partout","Chacun gagne dans une situation."],
+["La chimie ne dit pas tout",`Le goût reste en partie subjectif.`]].map(t=>`<div class="card"><h3>${t[0]}</h3><p class="small mut" style="margin:0">${t[1]}</p></div>`).join("");
 
 // ---------- démos animées ----------
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -572,35 +569,35 @@ o+=`<text x="${W/2}" y="${B}" text-anchor="middle" font-size="13" fill="var(--mu
 $("#aTal").innerHTML="";return o}
 
 const DEM={
-pipe:{lab:"Le parcours complet",r:rPipe,hint:"Le chemin d'un vin, du fichier brut au verdict.",caps:()=>[
-["CSV brut",`On part de ${nb(D.raw_n)} vins blancs, chacun décrit par 11 mesures chimiques et une note de dégustation.`],
-["Nettoyage",`${nb(D.dups)} doublons disparaissent, ainsi que la colonne quality_raw qui contenait la réponse. Il reste ${nb(D.n)} vins.`],
-["Découpage",`75 % des vins servent à apprendre (${nb(D.n_train)}), 25 % sont mis de côté pour l'examen final (${nb(D.n_test)}). Les deux parts gardent la même proportion de bons vins.`],
-["Mise à l'échelle","Les sulfites se comptent en dizaines, la densité tourne autour de 1. Chaque mesure est ramenée à une moyenne de 0 et un écart-type de 1, sinon les distances n'ont pas de sens."],
-["Validation croisée","Pour régler chaque modèle, l'entraînement est coupé en 5 parts : on apprend sur 4, on vérifie sur la 5e, et on tourne. GridSearchCV essaie chaque réglage et garde le meilleur."],
-["Test final",`Le modèle réglé passe l'examen sur les ${nb(D.n_test)} vins qu'il n'a jamais vus. C'est le seul score qui compte.`],
-["Verdict",`Sur le test : ${M.map(m=>`${m} ${fr(R(m).auc)}`).join(", ")} de ROC-AUC, avec les réglages du labo.`]]},
-knn:{lab:"KNN",r:rKNN,click:true,hint:"Cliquez dans le schéma pour placer un nouveau vin.",caps:()=>{const n=A.nw,d=DK.map(q=>Math.hypot(q[0]-n[0],q[1]-n[1])),o=d.map((_,i)=>i).sort((a,c)=>d[a]-d[c]).slice(0,A.k),g=o.filter(i=>DK[i][2]).length;return[
-["Les vins connus","Chaque point est un vin déjà noté, placé selon son alcool et son acidité volatile. Rose : bon vin. Gris : les autres."],
-["Un nouveau vin arrive","On ne connaît pas sa note. Cliquez ailleurs dans le schéma pour le déplacer."],
-["Mesurer toutes les distances","KNN calcule la distance entre ce vin et chaque vin connu. Pas d'apprentissage à l'avance : tout se joue au moment de la question."],
-[`Garder les ${A.k} plus proches`,`Seuls les ${A.k} voisins les plus proches comptent. Changez k avec le curseur pour voir le cercle grandir ou rétrécir.`],
-["Le vote",`Parmi les ${A.k} voisins : ${g} bons vins et ${A.k-g} autres.`],
-["Le verdict",g*2>A.k?`Majorité de bons vins : KNN prédit « bon vin ».`:`Majorité d'autres vins : KNN prédit « vin ordinaire ».`]]}},
-svm:{lab:"SVM",r:rSVM,hint:"Points d'exemple dessinés pour l'explication.",caps:()=>[
-["Deux groupes","Des bons vins et des vins ordinaires, bien séparés cette fois."],
-["Beaucoup de frontières possibles","Plusieurs droites séparent les deux groupes. Laquelle choisir ?"],
-["La marge la plus large","Le SVM choisit la droite qui laisse la rue la plus large entre les groupes. Les vins entourés, au bord de la rue, sont les vecteurs de support : eux seuls fixent la frontière."],
-["Et si aucune droite ne marche ?","Ici les bons vins sont au centre, entourés des autres. Aucune droite ne peut les séparer."],
-["L'astuce du noyau","Le noyau ajoute une dimension : chaque vin est soulevé selon sa distance au centre. Vu de côté, une simple droite sépare maintenant les deux groupes."],
-["Retour à plat","Ramenée dans le plan, cette droite devient un cercle. C'est le principe du noyau RBF utilisé dans le projet."]]},
-mlp:{lab:"MLP",r:rMLP,hint:"Schéma simplifié : le vrai réseau a 11 entrées, puis 64 et 32 neurones.",caps:()=>[
-["L'architecture","Des neurones rangés en couches. Chaque trait est une connexion qui porte un poids."],
-["Les entrées","Les mesures d'un vin, standardisées, entrent dans le réseau : alcool élevé, acidité volatile basse…"],
-["Les poids","Chaque connexion multiplie le signal par son poids. Rose : poids positif, gris : négatif. Plus le trait est épais, plus il compte."],
-["La propagation","Couche après couche, chaque neurone additionne ce qu'il reçoit et s'allume plus ou moins, selon sa fonction d'activation."],
-["La sortie","Le dernier neurone donne une probabilité : ici 82 % que ce vin soit bon."],
-["L'apprentissage","Pendant l'entraînement, on compare la sortie à la vraie note. L'erreur repart en arrière et corrige les poids : c'est la rétropropagation, répétée sur des milliers de vins."]]}};
+pipe:{lab:"Le parcours complet",r:rPipe,hint:"",caps:()=>[
+["CSV brut",`${nb(D.raw_n)} vins, 11 mesures chacun.`],
+["Nettoyage",`On retire doublons et triche : ${nb(D.n)} vins.`],
+["Découpage",`75 % pour apprendre, 25 % pour l'examen.`],
+["Mise à l'échelle","Toutes les mesures sur la même échelle."],
+["Validation croisée","On teste plusieurs réglages et on garde le meilleur."],
+["Test final",`Examen sur ${nb(D.n_test)} vins jamais vus.`],
+["Verdict",`ROC-AUC : ${M.map(m=>`${m} ${fr(R(m).auc)}`).join(", ")}.`]]},
+knn:{lab:"KNN",r:rKNN,click:true,hint:"Clique pour placer le vin.",caps:()=>{const n=A.nw,d=DK.map(q=>Math.hypot(q[0]-n[0],q[1]-n[1])),o=d.map((_,i)=>i).sort((a,c)=>d[a]-d[c]).slice(0,A.k),g=o.filter(i=>DK[i][2]).length;return[
+["Les vins connus","Rose = bon, gris = ordinaire."],
+["Un nouveau vin arrive","Bon ou pas ? On ne sait pas."],
+["Mesurer les distances","Distance avec chaque vin connu."],
+[`Garder les ${A.k} plus proches`,`Change k avec le curseur.`],
+["Le vote",`${g} bons, ${A.k-g} ordinaires.`],
+["Le verdict",g*2>A.k?`La majorité dit : bon vin.`:`La majorité dit : vin ordinaire.`]]}},
+svm:{lab:"SVM",r:rSVM,hint:"",caps:()=>[
+["Deux groupes","Bons vins et vins ordinaires."],
+["Beaucoup de frontières possibles","Laquelle choisir ?"],
+["La marge la plus large","La droite avec la rue la plus large. Les vins entourés la fixent."],
+["Et si aucune droite ne marche ?","Bons vins au centre : impossible avec une droite."],
+["L'astuce du noyau","On soulève les vins : une droite suffit."],
+["Retour à plat","À plat, la droite devient un cercle."]]},
+mlp:{lab:"MLP",r:rMLP,hint:"",caps:()=>[
+["L'architecture","Des neurones en couches."],
+["Les entrées","Les mesures du vin entrent."],
+["Les poids","Trait épais = connexion importante."],
+["La propagation","Le signal traverse les couches."],
+["La sortie","82 % de chances : bon vin."],
+["L'apprentissage","L'erreur repart en arrière et corrige les poids."]]}};
 let raf=0,hold=0;
 const caps=()=>DEM[A.demo].caps();
 const drawA=p=>{A.p=p;av.innerHTML=DEM[A.demo].r(A.step,p);const c=caps()[A.step];$("#aT").textContent=c[0];$("#aP").textContent=c[1]};
@@ -647,22 +644,22 @@ $("#gMin").onclick=()=>{const h=$("#hud");h.classList.toggle("min");$("#gMin").t
 const wh=$("#wheel"),pt=a=>{const r=a*Math.PI/180;return `${(100+96*Math.sin(r)).toFixed(2)},${(100-96*Math.cos(r)).toFixed(2)}`};
 wh.innerHTML=M.map((m,i)=>{const a0=i*120,a1=a0+120,ca=(a0+60)*Math.PI/180;return `<path d="M100,100 L${pt(a0)} A96,96 0 0 1 ${pt(a1)} Z" fill="var(${C[m]})" stroke="var(--bg)" stroke-width="3"/><text x="${100+58*Math.sin(ca)}" y="${106-58*Math.cos(ca)}" text-anchor="middle" font-size="18" font-weight="800" fill="#fff" transform="rotate(${a0+60} ${100+58*Math.sin(ca)} ${100-58*Math.cos(ca)})">${m}</text>`}).join("")+`<circle cx="100" cy="100" r="16" fill="var(--bg)" stroke="var(--line)" stroke-width="3"/>`;
 let rot=0,spinning=false;
-const setChamp=m=>{GS.champ=m;save();$("#champ").innerHTML=`Ton champion : <b style="color:var(${C[m]})">${m}</b>. Rendez-vous au verdict pour savoir s'il a gagné.`;mDone("jeu")};
+const setChamp=m=>{GS.champ=m;save();$("#champ").innerHTML=`Ton champion : <b style="color:var(${C[m]})">${m}</b>. Réponse au verdict.`;mDone("jeu")};
 $("#pick").onclick=e=>{const b=e.target.closest("button");if(!b||spinning)return;
 if(b.id!="spin"){setChamp(b.dataset.c);return}
 const i=Math.floor(Math.random()*3),c=i*120+60;rot+=360*5+((360-c-rot%360)%360+360)%360;spinning=true;b.disabled=true;
 wh.style.transition=RM?"none":"";wh.style.transform=`rotate(${rot}deg)`;setTimeout(()=>{spinning=false;b.disabled=false;setChamp(M[i])},RM?50:3300)};
-if(GS.champ)$("#champ").innerHTML=`Ton champion : <b style="color:var(${C[GS.champ]})">${GS.champ}</b>. Rendez-vous au verdict pour savoir s'il a gagné.`;
+if(GS.champ)$("#champ").innerHTML=`Ton champion : <b style="color:var(${C[GS.champ]})">${GS.champ}</b>. Réponse au verdict.`;
 // quiz
-$("#q2").dataset.ok=`Exact : avec 5 % des données, ${lo} garde la meilleure ROC-AUC.`;
+$("#q2").dataset.ok=`Exact : ${lo} !`;
 $("#q2b").innerHTML=M.map(m=>`<button type="button" data-a="${m==lo?1:0}">${m}</button>`).join("");
 document.querySelectorAll(".quiz").forEach(q=>{q.onclick=e=>{const b=e.target.closest("button[data-a]");if(!b)return;const ok=b.dataset.a=="1";b.classList.remove("wrong");void b.offsetWidth;b.classList.add(ok?"right":"wrong");q.querySelector(".qmsg").textContent=ok?q.dataset.ok:q.dataset.ko;if(ok)mDone(q.dataset.m)}});
 // pari
 $("#pariBtn").onclick=()=>{if(!GS.champ){$("#pariOut").textContent="Choisis d'abord un champion dans le chapitre « Le jeu ».";return}
 const best=M.slice().sort((a,b)=>R(b).auc-R(a).auc)[0],ch=GS.champ;
-$("#pariOut").innerHTML=ch==best?`<b>Gagné !</b> ${ch} a la meilleure ROC-AUC (${fr(R(ch).auc)}).`:`<b>Perdu.</b> ${ch} (${fr(R(ch).auc)}) est battu par ${best} (${fr(R(best).auc)}). Astuce : retourne au labo et change ses réglages, puis réessaie.`;mDone("verdict")};
+$("#pariOut").innerHTML=ch==best?`<b>Gagné !</b> ${ch} a la meilleure ROC-AUC (${fr(R(ch).auc)}).`:`<b>Perdu.</b> ${ch} (${fr(R(ch).auc)}) est battu par ${best} (${fr(R(best).auc)}).`;mDone("verdict")};
 function fin(){const ch=GS.champ,best=M.slice().sort((a,b)=>R(b).auc-R(a).auc)[0];const f=$("#fin");f.hidden=false;
-f.innerHTML=`<div class="big">${nb(MS.length*100)} XP</div><h2 style="margin-top:10px">Bravo, sommelier des données !</h2><p style="margin:0 auto 14px">Tu as réussi les ${MS.length} missions. ${ch?`Ton champion était ${ch}, ${ch==best?"et il a gagné le pari.":`mais c'est ${best} qui classe le mieux avec tes réglages.`}`:""} Le vrai message du projet : aucun modèle ne gagne partout.</p><button class="main" type="button" id="again">Rejouer</button>`;
+f.innerHTML=`<div class="big">${nb(MS.length*100)} XP</div><h2 style="margin-top:10px">Bravo, sommelier des données !</h2><p style="margin:0 auto 14px">${ch?(ch==best?`${ch} a gagné ton pari.`:`Gagnant : ${best}.`):""} Aucun modèle ne gagne partout.</p><button class="main" type="button" id="again">Rejouer</button>`;
 $("#again").onclick=()=>$("#gGo").click();boom()}
 hud();if(GS.done.length==MS.length)fin();
 
