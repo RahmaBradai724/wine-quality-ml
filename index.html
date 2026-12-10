@@ -141,17 +141,57 @@ footer.band{padding-bottom:120px}
 @media(max-width:600px){.hud{left:8px;right:8px;bottom:8px;max-width:none;gap:8px}.hbody{flex:1}.hbody b{font-size:13px}#gRing{width:46px;height:46px;flex:none}.hbtn button{padding:0 12px}}
 @media(max-width:900px){.three{grid-template-columns:minmax(0,1fr)}.two,.hero,.anim{grid-template-columns:minmax(0,1fr)}.afw{order:-1}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.row{grid-template-columns:5.5em minmax(0,1fr) 3.6em}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- design v2 ---------- */
+::selection{background:color-mix(in srgb,var(--gold) 30%,transparent)}
+html{scrollbar-color:color-mix(in srgb,var(--mut) 45%,transparent) transparent}
+.nav{align-items:center}
+.brand{display:inline-flex;align-items:center;gap:8px;font:800 16px 'Plus Jakarta Sans',Inter,sans-serif;color:var(--ink)!important;margin-right:auto;padding:6px 4px!important;letter-spacing:-.02em}
+.brand:hover{background:none!important}
+.brand i{width:26px;height:26px;border-radius:9px;background:linear-gradient(135deg,#fb7185,#e11d48 55%,#7c3aed);box-shadow:0 6px 16px -6px rgba(225,29,72,.7);display:inline-block}
+.nav a.on{color:var(--ink);background:color-mix(in srgb,var(--gold) 14%,transparent)}
+.sbar{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#fb7185,#a78bfa,#38bdf8);z-index:50;pointer-events:none}
+.green{position:relative;isolation:isolate}
+.green::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(70% 70% at 50% 40%,#000,transparent);mask-image:radial-gradient(70% 70% at 50% 40%,#000,transparent)}
+h1{background:linear-gradient(120deg,#fff 30%,#fda4af 65%,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:var(--onbm);margin-bottom:20px}
+.tag b{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.2)}
+.figs>div{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:16px 18px}
+.eye{display:block;font:700 13px Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+.green .eye{color:#fb7185}
+.eye::before{content:"";display:inline-block;width:22px;height:2px;background:currentColor;vertical-align:middle;margin-right:10px;border-radius:2px}
+.band:not(.green)+.band:not(.green){border-top:1px solid var(--line)}
+.tint{background:linear-gradient(180deg,var(--pan),color-mix(in srgb,var(--pan) 40%,var(--bg)))}
+.card{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.three .card:hover,.quiz:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--gold) 40%,var(--line));box-shadow:0 1px 2px rgba(0,0,0,.04),0 22px 44px -18px color-mix(in srgb,var(--gold) 45%,transparent)}
+button,.cta{transition:transform .15s ease,background .2s,box-shadow .2s,opacity .2s}
+button:not(:disabled):hover,.cta:hover{transform:translateY(-1px)}
+button:not(:disabled):active,.cta:active{transform:translateY(1px) scale(.98)}
+.cta{position:relative;overflow:hidden}
+.cta::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);animation:shine 3.2s ease-in-out infinite}
+@keyframes shine{60%,100%{transform:translateX(120%)}}
+.wine{transition:transform .2s,border-color .2s,background .2s}
+.wine:hover{transform:translateY(-3px);background:rgba(255,255,255,.08)}
+.afig,.fig canvas,.fig svg{border-radius:18px}
+.metrics div{border:1px solid var(--line)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.vis{opacity:1;transform:none}
+footer.band{text-align:center}
+footer .brand{justify-content:center;margin:0 0 8px}
+@media(max-width:700px){.nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a{flex:none}.brand{margin-right:6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;animation:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<div class="sbar" id="sbar" aria-hidden="true"></div>
 <nav class="nav" aria-label="Chapitres">
-<a href="#jeu">Jeu</a><a href="#cave">Cave</a><a href="#pieges">Pièges</a><a href="#anim">Démo</a><a href="#penser">Modèles</a><a href="#labo">Labo</a><a href="#defi">Défi</a><a href="#verdict">Verdict</a><a href="#pression">Stress</a><a href="#choix">Choix</a>
+<a class="brand" href="#top"><i></i>VinML</a><a href="#jeu">Jeu</a><a href="#cave">Cave</a><a href="#pieges">Pièges</a><a href="#anim">Démo</a><a href="#penser">Modèles</a><a href="#labo">Labo</a><a href="#defi">Défi</a><a href="#verdict">Verdict</a><a href="#pression">Stress</a><a href="#choix">Choix</a>
 </nav>
 
 <header class="band green">
 <div class="in hero">
 <div>
+<span class="tag"><b></b>KNN · SVM · MLP — projet de Machine Learning</span>
 <h1>Peut-on goûter un vin avec des maths ?</h1>
 <p>3 modèles (KNN, SVM, MLP) essaient de trouver les bons vins. Qui gagne ?</p>
 <div class="figs">
@@ -298,7 +338,7 @@ footer.band{padding-bottom:120px}
 </section>
 
 <footer class="band green small">
-<div class="in"><p>Données : Wine Quality (vins blancs) · scikit-learn</p></div>
+<div class="in"><a class="brand" href="#top" style="display:inline-flex"><i></i>VinML</a><p style="margin:0 auto">Données : Wine Quality (vins blancs) · scikit-learn</p></div>
 </footer>
 
 <aside class="hud" id="hud" aria-label="Progression du jeu"><svg id="gRing" width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"></svg><div class="hbody"><small id="gK"></small><b id="gT"></b><span id="gX" class="small mut"></span></div><div class="hbtn"><button class="main" id="gGo" type="button">Y aller</button><button id="gMin" type="button" aria-label="Réduire ou agrandir">–</button></div></aside>
@@ -663,6 +703,16 @@ f.innerHTML=`<div class="big">${nb(MS.length*100)} XP</div><h2 style="margin-top
 $("#again").onclick=()=>$("#gGo").click();boom()}
 hud();if(GS.done.length==MS.length)fin();
 
+
+// ---------- design v2 ----------
+(()=>{const links=[...document.querySelectorAll('.nav a:not(.brand)')];
+links.forEach((a,i)=>{const s=document.querySelector(a.getAttribute('href'));const h=s&&s.querySelector('h2');if(h)h.insertAdjacentHTML('beforebegin',`<span class="eye">${String(i+1).padStart(2,'0')} · ${a.textContent}</span>`)});
+const hd=document.querySelector('header');if(hd&&!hd.id)hd.id='top';
+const sb=document.getElementById('sbar');const onS=()=>{const h=document.documentElement;sb.style.transform=`scaleX(${h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)})`};addEventListener('scroll',onS,{passive:true});onS();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=e.target.id;links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+id))}}),{rootMargin:'-45% 0px -50% 0px'});
+links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));s&&io.observe(s)});
+if(!RM){const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');rv.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('section.band>.in>*,section.band>.in>div>*').forEach(el=>{if(el.closest('.hud')||el.matches('.two,.anim,.hero'))return;const r=el.getBoundingClientRect();if(r.top<innerHeight)return;el.classList.add('rv');rv.observe(el)})}})();
 // thème
 const redraw=()=>draws.forEach(f=>f());
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",redraw);
