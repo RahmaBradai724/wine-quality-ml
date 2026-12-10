@@ -4,65 +4,65 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Goûter un vin avec des maths</title>
-<meta name="claude:search" content="Récit interactif sur la prédiction de la qualité de vins blancs avec trois algorithmes : KNN, SVM et réseau de neurones MLP. On parcourt les données, les pièges, des schémas animés étape par étape qui montrent comment fonctionnent le pipeline, KNN, SVM et le réseau de neurones, les frontières de décision, un labo où l'on lance chaque modèle, un jeu humain contre machine, des stress tests et un verdict. Style étiquette de vin : vert bouteille, paille dorée, graphiques dessinés à la main.">
+<meta name="claude:search" content="Récit interactif sur la prédiction de la qualité de vins blancs avec trois algorithmes : KNN, SVM et réseau de neurones MLP. On parcourt les données, les pièges, des schémas animés étape par étape qui montrent comment fonctionnent le pipeline, KNN, SVM et le réseau de neurones, les frontières de décision, un labo où l'on lance chaque modèle, un jeu humain contre machine, des stress tests et un verdict. Style moderne : fond clair ou sombre, accent rose, cartes arrondies, graphiques dessinés à la main.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
 <style>
 /* VOICE everyday explainer told like a guided tasting, calm but playful in the labo and the game
    IDEA a white-wine tasting booklet: each chapter is a step of the tasting, the data poured into the glass
    PICTURE a glass filled with one dot per four wines, gold for the good ones; then live charts drawn from real results
-   COLOUR bottle green bands, white pages, straw gold for good wine, sage grey for the rest, one colour per model
-   TYPE Fraunces 600 for titles, Inter for text and figures
-   LAYOUT laptop: title and figures left of the glass in a green band, chapters as full-width bands; phone: title, glass, figures, then stacked chapters */
+   COLOUR near-black hero with a soft rose glow, white or zinc pages, rose for good wine, slate for the rest, one colour per model
+   TYPE Plus Jakarta Sans 800 for titles, Inter for text and figures
+   LAYOUT laptop: title and figures left of the glass in a dark hero, chapters as full-width bands; phone: title, glass, figures, then stacked chapters */
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0c1a15);--ink:light-dark(#10251e,#eef1e7);--mut:light-dark(#4c5e57,#a8b8b1);
---pan:light-dark(#f7f1d6,#152d25);--line:light-dark(#e0d8b6,#2a463c);
---bottle:light-dark(#123b2f,#0a2a20);--onb:#f3ecc8;--onbm:#c6d3c0;
---gold:light-dark(#c19a0c,#e2bf3a);--bad:light-dark(#8a9a95,#6f827b);
---knn:light-dark(#d2602a,#f08a55);--svm:light-dark(#2f6dcc,#6f9bea);--mlp:light-dark(#8a46b0,#b67cd6)}
+--bg:light-dark(#ffffff,#09090b);--ink:light-dark(#18181b,#fafafa);--mut:light-dark(#52525b,#a1a1aa);
+--pan:light-dark(#f4f4f5,#141417);--line:light-dark(#e4e4e7,#27272a);
+--bottle:#0c0c10;--onb:#fafafa;--onbm:#a1a1aa;
+--gold:light-dark(#e11d48,#fb7185);--bad:light-dark(#94a3b8,#64748b);
+--knn:light-dark(#d97706,#fbbf24);--svm:light-dark(#0284c7,#38bdf8);--mlp:light-dark(#7c3aed,#a78bfa)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,Arial,sans-serif;overflow-x:clip}
-h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .4em}
+h1,h2{font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.035em;text-wrap:balance;margin:0 0 .4em}
 h1{font-size:clamp(38px,5.6vw,64px)}
 h2{font-size:clamp(30px,3.6vw,46px)}
 h3{font-size:19px;margin:0 0 6px}
 p{margin:0 0 12px;max-width:68ch}
 .band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
 .in{max-width:1240px;margin:0 auto}
-.green{background:var(--bottle);color:var(--onb)}
+.green{background:radial-gradient(55% 70% at 85% 15%,rgba(225,29,72,.28),transparent 65%),radial-gradient(45% 60% at 0% 100%,rgba(56,189,248,.12),transparent 60%),var(--bottle);color:var(--onb)}
 .green p,.green .mut{color:var(--onbm)}
 .tint{background:var(--pan)}
 .mut{color:var(--mut)}
 .small{font-size:14px}
-.nav{display:flex;flex-wrap:wrap;gap:4px 18px;padding:12px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line);font-size:14px;font-weight:500;z-index:5}
-.nav a{color:var(--ink);text-decoration:none;padding:6px 0}
-.nav a:hover{color:var(--gold)}
+.nav{display:flex;flex-wrap:wrap;gap:4px 6px;padding:10px max(5vw,16px);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);font-size:14px;font-weight:500;z-index:5}
+.nav a{color:var(--mut);text-decoration:none;padding:6px 12px;border-radius:999px}
+.nav a:hover{color:var(--ink);background:var(--pan)}
 @media(min-width:900px){.nav{position:sticky;top:0}}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:center}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:20px;margin-top:28px}
-.big{font-family:Fraunces,Georgia,serif;font-size:clamp(34px,4vw,48px);line-height:1;color:var(--gold);white-space:nowrap}
-.green .big{color:#e7c542}
+.big{font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;font-size:clamp(34px,4vw,48px);line-height:1;color:var(--gold);white-space:nowrap}
+.green .big{color:#fb7185}
 .fig{position:relative;min-height:340px}
 .fig>svg,.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
 .glass{min-height:clamp(360px,44vw,520px)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,4vw,56px);align-items:start}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px -12px rgba(0,0,0,.12)}
 .tint .card{background:var(--bg)}
 .key{display:inline-flex;align-items:center;gap:6px;margin-right:16px;font-size:14px}
 .key i{width:12px;height:12px;border-radius:3px;display:inline-block}
-button{font:600 15px Inter,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button{font:600 15px Inter,system-ui,sans-serif;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 button:hover{background:var(--pan)}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-button.main{background:var(--ink);color:var(--bg)}
+button.main{background:var(--gold);color:#fff;border-color:transparent;box-shadow:0 8px 20px -8px rgba(225,29,72,.6)}
 button.main:hover{opacity:.9}
 button:disabled{opacity:.45;cursor:default}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px;flex-wrap:wrap;margin-bottom:16px}
-.seg button{border:0;min-height:40px}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg{display:inline-flex;border:1px solid var(--line);background:var(--pan);border-radius:999px;padding:4px;gap:4px;flex-wrap:wrap;margin-bottom:16px}
+.seg button{border:0;min-height:40px;background:transparent}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
 input[type=range]{width:100%;accent-color:var(--gold);height:44px}
 table{border-collapse:collapse;width:100%}
 th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
@@ -83,19 +83,19 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .prog{height:6px;background:var(--pan);border-radius:3px;overflow:hidden;margin:10px 0}
 .prog div{height:100%;width:0;background:var(--gold)}
 .wines{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:14px;margin:18px 0}
-.wine{background:#173f33;border-radius:14px;padding:16px;border:2px solid transparent}
-.wine h3{color:var(--onb);font-family:Fraunces,Georgia,serif}
+.wine{background:rgba(255,255,255,.05);backdrop-filter:blur(6px);border-radius:14px;padding:16px;border:2px solid transparent}
+.wine h3{color:var(--onb);font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif}
 .wine dl{display:grid;grid-template-columns:1fr auto;gap:2px 8px;margin:6px 0 12px;font-size:14px;color:var(--onbm)}
 .wine dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;color:var(--onb)}
 .pick{display:flex;gap:6px}
-.pick button{flex:1;border-color:#5d7f72;background:transparent;color:var(--onb);min-height:40px;padding:0 6px}
-.pick button[aria-pressed=true]{background:#e7c542;color:#10251e;border-color:#e7c542}
+.pick button{flex:1;border-color:#3f3f46;background:transparent;color:var(--onb);min-height:40px;padding:0 6px}
+.pick button[aria-pressed=true]{background:#fb7185;color:#0c0c10;border-color:#fb7185}
 .verd{font-size:14px;color:var(--onbm);line-height:1.7}
-.wine.ok{border-color:#e7c542}
-.wine.ko{border-color:#c46a5a}
-.score .track{background:#1f4a3d}
+.wine.ok{border-color:#fb7185}
+.wine.ko{border-color:#f59e0b}
+.score .track{background:#27272a}
 .green button{border-color:var(--onb);background:transparent;color:var(--onb)}
-.green button.main{background:#e7c542;color:#10251e;border-color:#e7c542}
+.green button.main{background:#fb7185;color:#0c0c10;border-color:#fb7185}
 .green .row{grid-template-columns:5.5em minmax(0,1fr) 3.5em}
 .note{border-left:3px solid var(--gold);padding-left:14px}
 .anim{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.5fr);gap:clamp(20px,3vw,48px);align-items:start}
@@ -104,7 +104,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .steps button.done{color:var(--ink)}
 .steps button[aria-current=true]{background:var(--pan);color:var(--ink);font-weight:600}
 .cap{min-height:120px}
-.cap h3{font-family:Fraunces,Georgia,serif;font-size:24px}
+.cap h3{font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;font-size:24px}
 .ctrl{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .afig{min-height:clamp(380px,40vw,500px);background:var(--pan);border-radius:16px}
 .afig svg{cursor:default}
@@ -132,8 +132,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 </div>
 </div>
 <div>
-<div class="fig glass"><canvas id="glass" role="img" aria-label="Verre rempli de points : un point pour quatre vins, les bons vins en doré"></canvas></div>
-<p class="small" style="text-align:center;margin:8px auto 0">Un point = 4 vins · <span style="color:#e7c542">doré = bon vin</span>. Les bons sont mélangés aux autres : c'est tout le problème.</p>
+<div class="fig glass"><canvas id="glass" role="img" aria-label="Verre rempli de points : un point pour quatre vins, les bons vins en rose"></canvas></div>
+<p class="small" style="text-align:center;margin:8px auto 0">Un point = 4 vins · <span style="color:#fb7185">rose = bon vin</span>. Les bons sont mélangés aux autres : c'est tout le problème.</p>
 </div>
 </div>
 </header>
@@ -187,7 +187,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <div class="seg" id="bSeg" role="group" aria-label="Modèle affiché"></div>
 <h3 id="bName"></h3>
 <p id="bTxt"></p>
-<p class="small mut">Pour dessiner la frontière, chaque modèle n'apprend ici qu'avec deux mesures : l'alcool (horizontal) et l'acidité volatile (vertical). Doré : le modèle pense « bon vin ». Les points sont de vrais vins de test.</p>
+<p class="small mut">Pour dessiner la frontière, chaque modèle n'apprend ici qu'avec deux mesures : l'alcool (horizontal) et l'acidité volatile (vertical). Rose : le modèle pense « bon vin ». Les points sont de vrais vins de test.</p>
 </div>
 <div class="fig" style="min-height:400px"><canvas id="bmap" role="img" aria-label="Frontière de décision du modèle choisi"></canvas></div>
 </div>
@@ -283,7 +283,7 @@ const gl=$("#glass");
 watch(gl,()=>{const W=gl.clientWidth,H=gl.clientHeight,r=devicePixelRatio||1;gl.width=W*r;gl.height=H*r;const g=gl.getContext("2d");g.scale(r,r);g.clearRect(0,0,W,H);
 const cx=W/2,top=H*.04,bh=H*.56,bw=Math.min(W*.42,H*.36),stemB=H*.93;
 const half=y=>{const t=(y-top)/bh;return bw*Math.sqrt(Math.max(0,1-(t*1.05-.05)**2))*(t<.08?.92+t:1)};
-g.strokeStyle="rgba(243,236,200,.75)";g.lineWidth=2;g.beginPath();
+g.strokeStyle="rgba(255,255,255,.55)";g.lineWidth=2;g.beginPath();
 for(let y=top;y<=top+bh;y+=2)g.lineTo(cx-half(y),y);
 for(let y=top+bh;y>=top;y-=2)g.lineTo(cx+half(y),y);
 g.stroke();
@@ -293,7 +293,7 @@ const n=Math.round(D.n/4),good=Math.round(n*D.pos_rate);let s=7;const rnd=()=>(s
 const sp=Math.sqrt((bw*bh*1.55)/n);const pts=[];const fill=top+bh*.13;
 for(let y=top+bh-sp*.7;y>fill&&pts.length<n;y-=sp*.88)for(let x=cx-half(y)+sp*.6;x<cx+half(y)-sp*.5&&pts.length<n;x+=sp)pts.push([x+(rnd()-.5)*sp*.3,y+(rnd()-.5)*sp*.3]);
 const idx=pts.map((_,i)=>i).sort(()=>rnd()-.5).slice(0,good);const gs=new Set(idx);
-pts.forEach((p,i)=>{g.fillStyle=gs.has(i)?"#e7c542":"rgba(198,211,192,.55)";g.beginPath();g.arc(p[0],p[1],Math.max(1.4,sp*.36),0,Math.PI*2);g.fill()});
+pts.forEach((p,i)=>{g.fillStyle=gs.has(i)?"#fb7185":"rgba(161,161,170,.45)";g.beginPath();g.arc(p[0],p[1],Math.max(1.4,sp*.36),0,Math.PI*2);g.fill()});
 });
 
 // histogramme
@@ -372,10 +372,10 @@ let round=0,picks=[],shown=false;
 const fn={alcohol:"Alcool","volatile acidity":"Acidité volatile","residual sugar":"Sucre résiduel",density:"Densité",pH:"pH",sulphates:"Sulfates"};
 const renderW=()=>{const W=D.rounds[round];$("#wines").innerHTML=W.map((w,i)=>{const ok=shown?(picks[i]==w.truth?" ok":" ko"):"";
 return `<div class="wine${ok}"><h3>Vin ${i+1}</h3><dl>${D.show.map(k=>`<dt>${fn[k]}</dt><dd>${String(w.f[k]).replace(".",",")}</dd>`).join("")}</dl>
-${shown?`<div class="verd"><b style="color:${w.truth?"#e7c542":"var(--onb)"}">${w.truth?"Bon vin":"Vin ordinaire"}</b><br>Vous : ${picks[i]?"bon":"ordinaire"} ${picks[i]==w.truth?"✓":"✗"}<br>${M.map(m=>`${m} : ${w[m]?"bon":"ordinaire"} ${w[m]==w.truth?"✓":"✗"}`).join("<br>")}</div>`
+${shown?`<div class="verd"><b style="color:${w.truth?"#fb7185":"var(--onb)"}">${w.truth?"Bon vin":"Vin ordinaire"}</b><br>Vous : ${picks[i]?"bon":"ordinaire"} ${picks[i]==w.truth?"✓":"✗"}<br>${M.map(m=>`${m} : ${w[m]?"bon":"ordinaire"} ${w[m]==w.truth?"✓":"✗"}`).join("<br>")}</div>`
 :`<div class="pick"><button type="button" data-i="${i}" data-v="1" aria-pressed="${picks[i]===1}">Bon</button><button type="button" data-i="${i}" data-v="0" aria-pressed="${picks[i]===0}">Ordinaire</button></div>`}</div>`}).join("");
 const n=picks.filter(v=>v!==undefined).length;$("#reveal").disabled=shown||n<10;$("#rInfo").textContent=shown?`Manche ${round+1} sur ${D.rounds.length}`:`${n} / 10 votes · manche ${round+1} sur ${D.rounds.length}`;
-if(shown){const sc=[["Vous",picks.filter((v,i)=>v==W[i].truth).length,"#e7c542"],...M.map(m=>[m,W.filter(w=>w[m]==w.truth).length,`var(${C[m]})`])];
+if(shown){const sc=[["Vous",picks.filter((v,i)=>v==W[i].truth).length,"#fb7185"],...M.map(m=>[m,W.filter(w=>w[m]==w.truth).length,`var(${C[m]})`])];
 $("#score").innerHTML=`<h3 style="margin-top:10px">Score de la manche</h3>`+sc.map(([n,v,c])=>`<div class="row"><b>${n}</b><div class="track"><div class="bar" style="width:${v*10}%;background:${c}"></div></div><span class="val">${v} / 10</span></div>`).join("")+`<p class="small">Dix vins ne prouvent rien : c'est un jeu. Les vrais chiffres sont dans le verdict.</p>`}else $("#score").innerHTML=""};
 $("#wines").onclick=e=>{const b=e.target.closest("button");if(!b||shown)return;picks[+b.dataset.i]=+b.dataset.v;renderW()};
 $("#reveal").onclick=()=>{shown=true;renderW()};
@@ -483,7 +483,7 @@ if(l==0)lit=s>=1?(s==1?ease(p):1):0;else if(s>=4)lit=1;else if(s==3)lit=cl01((p*
 const base=l==3?"--gold":(v>=0?"--gold":"--bad"),inten=l==3?1:Math.min(1,Math.abs(v)/1.1);
 o+=`<circle cx="${c[0]}" cy="${c[1]}" r="${rN}" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="${c[0]}" cy="${c[1]}" r="${rN-1}" fill="var(${base})" fill-opacity="${(lit*(.25+.65*inten)).toFixed(2)}"/>`;
 if(l==0){o+=`<text x="${c[0]-rN-8}" y="${c[1]+4}" text-anchor="end" font-size="13" fill="var(--ink)">${IN[j]}</text>`;if(s>=1)o+=`<text x="${c[0]}" y="${c[1]+4}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)" opacity="${lit}">${v>0?"+":""}${fr(v,1)}</text>`}}));
-if(s>=4){const c=P[3][0],e=s==4?ease(p):1;o+=`<text x="${c[0]+rN+10}" y="${c[1]+2}" font-size="${sm?22:30}" font-weight="700" fill="var(--ink)" font-family="Fraunces,Georgia,serif">${Math.round(82*e)} %</text><text x="${c[0]+rN+10}" y="${c[1]+22}" font-size="13" fill="var(--mut)">bon vin</text>`}
+if(s>=4){const c=P[3][0],e=s==4?ease(p):1;o+=`<text x="${c[0]+rN+10}" y="${c[1]+2}" font-size="${sm?22:30}" font-weight="700" fill="var(--ink)" font-family="Plus Jakarta Sans,Inter,sans-serif">${Math.round(82*e)} %</text><text x="${c[0]+rN+10}" y="${c[1]+22}" font-size="13" fill="var(--mut)">bon vin</text>`}
 $("#aTal").innerHTML=s==5?`<p class="small" style="margin:0 0 4px">Erreur qui diminue au fil des passages (illustration) :</p><svg width="240" height="70" aria-label="Courbe d'erreur décroissante"><polyline fill="none" stroke="var(--knn)" stroke-width="2.5" points="${Array.from({length:Math.max(2,Math.round(60*ease(p)))},(_,e)=>`${4+e*3.9},${6+58*(Math.exp(-e/12)*.85+.05)}`).join(" ")}"/><line x1="4" x2="236" y1="66" y2="66" stroke="var(--line)"/></svg>`:"";
 return o}
 
@@ -531,7 +531,7 @@ pipe:{lab:"Le parcours complet",r:rPipe,hint:"Le chemin d'un vin, du fichier bru
 ["Test final",`Le modèle réglé passe l'examen sur les ${nb(D.n_test)} vins qu'il n'a jamais vus. C'est le seul score qui compte.`],
 ["Verdict",`Sur le test : ${M.map(m=>`${m} ${fr(R(m).auc)}`).join(", ")} de ROC-AUC, avec les réglages du labo.`]]},
 knn:{lab:"KNN",r:rKNN,click:true,hint:"Cliquez dans le schéma pour placer un nouveau vin.",caps:()=>{const n=A.nw,d=DK.map(q=>Math.hypot(q[0]-n[0],q[1]-n[1])),o=d.map((_,i)=>i).sort((a,c)=>d[a]-d[c]).slice(0,A.k),g=o.filter(i=>DK[i][2]).length;return[
-["Les vins connus","Chaque point est un vin déjà noté, placé selon son alcool et son acidité volatile. Doré : bon vin. Gris : les autres."],
+["Les vins connus","Chaque point est un vin déjà noté, placé selon son alcool et son acidité volatile. Rose : bon vin. Gris : les autres."],
 ["Un nouveau vin arrive","On ne connaît pas sa note. Cliquez ailleurs dans le schéma pour le déplacer."],
 ["Mesurer toutes les distances","KNN calcule la distance entre ce vin et chaque vin connu. Pas d'apprentissage à l'avance : tout se joue au moment de la question."],
 [`Garder les ${A.k} plus proches`,`Seuls les ${A.k} voisins les plus proches comptent. Changez k avec le curseur pour voir le cercle grandir ou rétrécir.`],
@@ -547,7 +547,7 @@ svm:{lab:"SVM",r:rSVM,hint:"Points d'exemple dessinés pour l'explication.",caps
 mlp:{lab:"MLP",r:rMLP,hint:"Schéma simplifié : le vrai réseau a 11 entrées, puis 64 et 32 neurones.",caps:()=>[
 ["L'architecture","Des neurones rangés en couches. Chaque trait est une connexion qui porte un poids."],
 ["Les entrées","Les mesures d'un vin, standardisées, entrent dans le réseau : alcool élevé, acidité volatile basse…"],
-["Les poids","Chaque connexion multiplie le signal par son poids. Doré : poids positif, gris : négatif. Plus le trait est épais, plus il compte."],
+["Les poids","Chaque connexion multiplie le signal par son poids. Rose : poids positif, gris : négatif. Plus le trait est épais, plus il compte."],
 ["La propagation","Couche après couche, chaque neurone additionne ce qu'il reçoit et s'allume plus ou moins, selon sa fonction d'activation."],
 ["La sortie","Le dernier neurone donne une probabilité : ici 82 % que ce vin soit bon."],
 ["L'apprentissage","Pendant l'entraînement, on compare la sortie à la vraie note. L'erreur repart en arrière et corrige les poids : c'est la rétropropagation, répétée sur des milliers de vins."]]}};
