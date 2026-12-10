@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+.streamlit/secrets.toml
+site_src/data.json
+site_src/index.html
+rapport_auto_advisor.html
+.DS_Store
+Thumbs.db
